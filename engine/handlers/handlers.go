@@ -56,6 +56,8 @@ func OptsFromRequest(r *http.Request) db.GetItemsOpts {
 		period = db.PeriodWeek
 	case "month":
 		period = db.PeriodMonth
+	case "ytd":
+		period = db.PeriodYTD
 	case "year":
 		period = db.PeriodYear
 	case "all_time":

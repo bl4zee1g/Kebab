@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import Image from "./primitives/Image";
+import LikedHeart from "./LikedHeart";
 
 interface Props {
   id: number;
@@ -8,6 +9,7 @@ interface Props {
   text: string;
   subtext?: string;
   active: boolean;
+  trackId?: number;
 }
 
 export default function SearchResultSelectorItem(props: Props) {
@@ -22,7 +24,12 @@ export default function SearchResultSelectorItem(props: Props) {
       <Image src={props.img} size={75} alt={props.text} />
       <div className="flex justify-between items-center w-full">
         <div className="flex flex-col items-start text-start">
-          {props.text}
+          <span>
+            {props.text}
+            {props.trackId !== undefined && (
+              <LikedHeart trackId={props.trackId} className="ml-1.5" />
+            )}
+          </span>
           {props.subtext ? (
             <>
               <br />

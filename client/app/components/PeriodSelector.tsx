@@ -11,15 +11,18 @@ export default function PeriodSelector({
   current,
   disableCache = false,
 }: Props) {
-  const periods = ["day", "week", "month", "year", "all_time"];
+  const periods = ["day", "week", "month", "ytd", "year", "all_time"];
 
   const periodDisplay = (str: string) => {
-    return str.split("_").map((w) =>
-      w
-        .split("")
-        .map((char, index) => (index === 0 ? char.toUpperCase() : char))
-        .join("")
-    )[0];
+    const labels: Record<string, string> = {
+      day: "Day",
+      week: "Week",
+      month: "Month",
+      ytd: "YTD",
+      year: "Year",
+      all_time: "All",
+    };
+    return labels[str] ?? str;
   };
 
   const setPeriod = (val: string) => {

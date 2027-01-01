@@ -9,9 +9,10 @@ import PeriodSelector from "~/components/PeriodSelector";
 import { useAppContext } from "~/providers/AppProvider";
 import TopAlbumsCard from "~/components/TopAlbumsCard";
 import PinnedItemGrid from "~/components/PinnedItemGrid";
+import LikedTracksCard from "~/components/LikedTracksCard";
 
 export function meta({}: Route.MetaArgs) {
-  return [{ title: "Koito" }, { name: "description", content: "Koito" }];
+  return [{ title: "Kebab" }, { name: "description", content: "Kebab" }];
 }
 
 export default function Home() {
@@ -39,6 +40,7 @@ export default function Home() {
             limit={10}
             className="min-w-[350px] w-full max-w-[750px] 2xl:max-w-[450px]"
           />
+          <LikedTracksCard />
           <LastPlayed showNowPlaying={true} limit={28} showSeeMore />
         </div>
       </div>

@@ -23,7 +23,7 @@ export default function ChartLayout<T>({
   endpoint,
   render,
 }: ChartLayoutProps<T>) {
-  const pgTitle = `${title} - Koito`;
+  const pgTitle = `${title} - Kebab`;
 
   const fetcher = useFetcher();
   const location = useLocation();
@@ -189,8 +189,12 @@ export default function ChartLayout<T>({
           }
           break;
         case "year":
+          from = new Date(currentYear, 0, 1);
+          to = new Date(currentYear, 11, 31);
+          break;
+        case "ytd":
           to = new Date(now);
-          from = new Date(currentYear - 1, currentMonth, currentDate);
+          from = new Date(currentYear, 0, 1);
           break;
         case "all_time":
           return "All Time";

@@ -16,7 +16,7 @@ export default function About() {
   >();
 
   useEffect(() => {
-    fetch("https://api.github.com/repos/gabehf/koito/releases/latest")
+    fetch("https://api.github.com/repos/bl4zee1g/Kebab/releases/latest")
       .then((r) => r.json())
       .then((r) => setLatestVersionInfo(r))
       .catch((err) => console.log(err));
@@ -27,14 +27,14 @@ export default function About() {
       <div className="w-full bg p-6 rounded-sm flex flex-col items-center gap-4">
         <div className="inline-flex items-center">
           <img
-            src="/web-app-manifest-192x192.png"
-            alt="koito logo"
+            src="/web-app-manifest-192x192.png?v=2"
+            alt="Kebab logo"
             style={{ width: 70 }}
           />
-          <h5 className="text-6xl font-semibold">Koito</h5>
+          <h5 className="text-6xl font-semibold">Kebab</h5>
         </div>
         <div className="px-2 py-1 rounded-sm bg-secondary">
-          Koito {currentVersion}
+          Kebab {currentVersion}
         </div>
         {updateAvailable && latestVersionInfo && (
           <Link

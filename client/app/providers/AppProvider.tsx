@@ -82,7 +82,7 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   useEffect(() => {
-    fetch("https://api.github.com/repos/gabehf/koito/releases/latest")
+    fetch("https://api.github.com/repos/bl4zee1g/Kebab/releases/latest")
       .then((r) => r.json())
       .then((r) => {
         setUpdateAvailable(isNewerVersion(currentVersion, r.tag_name));

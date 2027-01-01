@@ -12,6 +12,7 @@ const (
 	PeriodDay     Period = "day"
 	PeriodWeek    Period = "week"
 	PeriodMonth   Period = "month"
+	PeriodYTD     Period = "ytd"
 	PeriodYear    Period = "year"
 	PeriodAllTime Period = "all_time"
 )
@@ -29,8 +30,8 @@ func StartTimeFromPeriod(p Period) time.Time {
 		return now.AddDate(0, 0, -7)
 	case "month":
 		return now.AddDate(0, -1, 0)
-	case "year":
-		return now.AddDate(-1, 0, 0)
+	case "ytd", "year":
+		return time.Date(now.Year(), 1, 1, 0, 0, 0, 0, now.Location())
 	case "all_time":
 		return time.Time{}
 	default:

@@ -13,6 +13,7 @@ import MbzIcon from "~/components/icons/MbzIcon";
 import { timeListenedString } from "~/utils/utils";
 import { Link } from "react-router";
 import useWindowWidth from "~/hooks/useWindowWidth";
+import LikedHeart from "~/components/LikedHeart";
 
 export type MergeFunc = (
   from: number,
@@ -30,7 +31,7 @@ interface Props {
   img: ImageList;
   id: number;
   rank: number;
-  musicbrainzId: string;
+  musicbrainzId?: string | null;
   listenCount: number;
   timeListened: number;
   firstListen: number; // unix
@@ -60,7 +61,7 @@ export default function MediaLayout(props: Props) {
     window.location.reload();
   };
 
-  const title = `${props.title} - Koito`;
+  const title = `${props.title} - Kebab`;
 
   const mobileIconSize = 22;
   const normalIconSize = 30;
@@ -136,7 +137,10 @@ export default function MediaLayout(props: Props) {
               )}
             </div>
           </div>
-          <div className="absolute left-1 sm:right-10 sm:left-auto -top-9 sm:top-0 flex gap-3 items-center">
+           <div className="absolute left-1 sm:right-10 sm:left-auto -top-9 sm:top-0 flex gap-3 items-center">
+            {props.type === "Track" && (
+              <LikedHeart trackId={props.id} interactive size={iconSize} />
+            )}
             {props.musicbrainzId && (
               <Link
                 title="View on MusicBrainz"
@@ -222,7 +226,7 @@ export default function MediaLayout(props: Props) {
                   open={imageModalOpen}
                   setOpen={setImageModalOpen}
                   id={props.imgItemId}
-                  musicbrainzId={props.musicbrainzId}
+                  musicbrainzId={props.musicbrainzId ?? undefined}
                   type={props.type === "Track" ? "Album" : props.type}
                 />
                 <MergeModal

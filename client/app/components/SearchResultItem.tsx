@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import Image from "./primitives/Image";
+import LikedHeart from "./LikedHeart";
 
 interface Props {
   to: string;
@@ -8,6 +9,7 @@ interface Props {
   imgSize?: number;
   text: string;
   subtext?: string;
+  trackId?: number;
 }
 
 function SearchResultItem(props: Props) {
@@ -24,6 +26,9 @@ function SearchResultItem(props: Props) {
       />
       <div>
         {props.text}
+        {props.trackId !== undefined && (
+          <LikedHeart trackId={props.trackId} className="ml-1.5" />
+        )}
         {props.subtext ? (
           <>
             <br />

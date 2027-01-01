@@ -122,6 +122,7 @@ export default function SearchResults({ data, onSelect, selectorMode }: Props) {
                 subtext={track.artists.map((a) => a.name).join(", ")}
                 img={track.image.small}
                 active={selected === track.id}
+                trackId={track.id}
               />
             ) : (
               <SearchResultItem
@@ -132,6 +133,7 @@ export default function SearchResults({ data, onSelect, selectorMode }: Props) {
                 subtext={track.artists.map((a) => a.name).join(", ")}
                 img={track.image.small}
                 imgSize={75}
+                trackId={track.id}
               />
             )
           )

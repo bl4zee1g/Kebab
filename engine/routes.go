@@ -69,6 +69,8 @@ func bindRoutes(
 			r.Get("/stats", handlers.StatsHandler(db))
 			r.Get("/search", handlers.SearchHandler(db))
 			r.Get("/summary", handlers.SummaryHandler(db))
+			r.Get("/liked/tracks", handlers.GetLikedTracksHandler(db))
+			r.Get("/unidentified/tracks", handlers.GetUnidentifiedTracksHandler(db))
 		})
 		r.Post("/logout", handlers.LogoutHandler(db))
 		if !cfg.RateLimitDisabled() {
@@ -118,6 +120,7 @@ func bindRoutes(
 			r.Post("/track/{id}/aliases", handlers.CreateTrackAliasHandler(db))
 			r.Post("/track/{id}/artists", handlers.AddTrackArtistsHandler(db))
 			r.Patch("/track/{id}", handlers.UpdateTrackHandler(db))
+			r.Patch("/track/{id}/like", handlers.SetTrackLikeHandler(db))
 			r.Patch("/track/{id}/aliases/primary", handlers.SetPrimaryTrackAliasHandler(db))
 			r.Patch("/track/{id}/artists/{artist_id}", handlers.SetPrimaryTrackArtistHandler(db))
 

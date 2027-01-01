@@ -1,4 +1,5 @@
 import type { Ranked } from "api/api";
+import type { ReactNode } from "react";
 import Image from "../primitives/Image";
 
 type TopItemProps<T> = {
@@ -6,6 +7,7 @@ type TopItemProps<T> = {
   imageSrc: string;
   items: Ranked<T>[];
   getLabel: (item: T) => string;
+  getSuffix?: (item: T) => ReactNode;
   includeTime?: boolean;
 };
 
@@ -15,7 +17,7 @@ export function RewindTopItem<
     listen_count: number;
     time_listened: number;
   },
->({ title, imageSrc, items, getLabel, includeTime }: TopItemProps<T>) {
+>({ title, imageSrc, items, getLabel, getSuffix, includeTime }: TopItemProps<T>) {
   const [top, ...rest] = items;
 
   if (!top) return null;
@@ -41,7 +43,7 @@ export function RewindTopItem<
             <h5
               className={`${titlesizeclass} font-semibold mb-2 mt-2 max-w-100 wrap-normal`}
             >
-              {getLabel(top.item)}
+              {getLabel(top.item)} {getSuffix?.(top.item)}
             </h5>
             <span className="text-(--color-fg-secondary) -mt-2 text-sm">
               {`${top.item.listen_count} plays`}
@@ -54,7 +56,7 @@ export function RewindTopItem<
 
         {rest.map((e) => (
           <div key={e.item.id} className="text-sm max-w-90 wrap-normal">
-            {getLabel(e.item)}
+            {getLabel(e.item)} {getSuffix?.(e.item)}
             <span className="text-(--color-fg-secondary)">
               {` - ${e.item.listen_count} plays`}
               {includeTime

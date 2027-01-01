@@ -1,4 +1,5 @@
-import { type RewindStats } from "api/api";
+import { type RewindStats, type Track } from "api/api";
+import LikedHeart from "../LikedHeart";
 import RewindStatText from "./RewindStatText";
 import { RewindTopItem } from "./RewindTopItem";
 
@@ -61,6 +62,7 @@ export default function Rewind(props: Props) {
         imageSrc={trackimg?.medium}
         items={props.stats.top_tracks}
         getLabel={(t) => t.title}
+        getSuffix={(t) => <LikedHeart trackId={(t as Track).id} />}
         includeTime={props.includeTime}
       />
 

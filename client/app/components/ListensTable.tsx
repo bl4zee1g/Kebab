@@ -5,6 +5,7 @@ import { type Listen, type NowPlaying } from "api/api";
 import { Link } from "react-router";
 import { timeSince } from "~/utils/utils";
 import { useAppContext } from "~/providers/AppProvider";
+import LikedHeart from "./LikedHeart";
 
 interface ListensTableProps {
   listens: Listen[];
@@ -55,6 +56,7 @@ export default function ListensTable({
                 >
                   {npData.track.title}
                 </Link>
+                <LikedHeart trackId={npData.track.id} className="ml-1.5" />
               </div>
             </td>
             <td className={timeColClasses}>
@@ -93,6 +95,7 @@ export default function ListensTable({
                 >
                   {item.track.title}
                 </Link>
+                <LikedHeart trackId={item.track.id} className="ml-1.5" />
               </div>
             </td>
             <td

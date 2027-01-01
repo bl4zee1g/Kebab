@@ -288,6 +288,32 @@ async function getRewindStats(args: timeframe): Promise<RewindStats> {
   return handleJson<RewindStats>(r);
 }
 
+function getLikedTracks(
+  limit = 1000,
+  page = 1,
+): Promise<PaginatedResponse<Track>> {
+  return fetch(`/apis/web/v1/liked/tracks?limit=${limit}&page=${page}`).then(
+    (r) => handleJson<PaginatedResponse<Track>>(r),
+  );
+}
+
+function setTrackLiked(id: number, liked: boolean): Promise<Response> {
+  return fetch(`/apis/web/v1/track/${id}/like`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ liked }),
+  });
+}
+
+function getUnidentifiedTracks(
+  limit = 50,
+  page = 1,
+): Promise<PaginatedResponse<Track>> {
+  return fetch(
+    `/apis/web/v1/unidentified/tracks?limit=${limit}&page=${page}`,
+  ).then((r) => handleJson<PaginatedResponse<Track>>(r));
+}
+
 export {
   getTopAlbums,
   search,
@@ -315,6 +341,9 @@ export {
   getExport,
   submitListen,
   getRewindStats,
+  getLikedTracks,
+  setTrackLiked,
+  getUnidentifiedTracks,
 };
 type ImageList = {
   xs: string;
@@ -330,10 +359,13 @@ type Track = {
   listen_count: number;
   image: ImageList;
   album_id: number;
-  musicbrainz_id: string;
+  musicbrainz_id: string | null;
   time_listened: number;
   first_listen: number;
   all_time_rank: number;
+  duration?: number;
+  liked?: boolean;
+  missing?: string[];
 };
 type SimpleTrack = {
   id: number;
