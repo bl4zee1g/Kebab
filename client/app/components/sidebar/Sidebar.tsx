@@ -1,10 +1,12 @@
-import { ExternalLink, History, Home, Info } from "lucide-react";
+import { CircleHelp, ExternalLink, History, Home, Info } from "lucide-react";
 import SidebarSearch from "./SidebarSearch";
 import SidebarItem from "./SidebarItem";
 import SidebarSettings from "./SidebarSettings";
+import { useAppContext } from "~/providers/AppProvider";
 
 export default function Sidebar() {
   const iconSize = 18;
+  const { user } = useAppContext();
 
   return (
     <div
@@ -32,9 +34,7 @@ export default function Sidebar() {
             text-(--color-fg-secondary)
         "
     >
-      <div className="flex gap-4 sm:flex-col">
-        <SidebarSearch size={iconSize} />
-        <div className="hidden sm:flex"></div>
+      <div className="flex gap-2 sm:flex-col">
         <SidebarItem
           space={10}
           to="/"
@@ -44,6 +44,18 @@ export default function Sidebar() {
         >
           <Home size={iconSize} />
         </SidebarItem>
+        <SidebarSearch size={iconSize} />
+        {user && (
+          <SidebarItem
+            space={10}
+            to="/unidentified"
+            name="Unidentified"
+            onClick={() => {}}
+            modal={<></>}
+          >
+            <CircleHelp size={iconSize} />
+          </SidebarItem>
+        )}
         <SidebarItem
           space={10}
           to="/rewind"
@@ -54,7 +66,7 @@ export default function Sidebar() {
           <History size={iconSize} />
         </SidebarItem>
       </div>
-      <div className="flex gap-4 sm:flex-col">
+      <div className="flex gap-2 sm:flex-col">
         <SidebarItem
           icon
           keyHint={<ExternalLink size={14} />}

@@ -6,6 +6,7 @@ import (
 
 	"github.com/gabehf/koito/engine/middleware"
 	"github.com/gabehf/koito/internal/db"
+	"github.com/gabehf/koito/internal/live"
 	"github.com/gabehf/koito/internal/logger"
 	"github.com/gabehf/koito/internal/models"
 	"github.com/gabehf/koito/internal/utils"
@@ -109,6 +110,7 @@ func SetTrackLikeHandler(store db.DB) http.HandlerFunc {
 			utils.WriteError(w, "failed to save like", http.StatusInternalServerError)
 			return
 		}
+		live.PublishLike(u.ID, trackID, *body.Liked)
 
 		utils.WriteJSON(w, http.StatusOK, map[string]bool{"liked": *body.Liked})
 	}

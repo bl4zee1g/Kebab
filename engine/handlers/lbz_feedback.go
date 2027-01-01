@@ -8,6 +8,7 @@ import (
 
 	"github.com/gabehf/koito/engine/middleware"
 	"github.com/gabehf/koito/internal/db"
+	"github.com/gabehf/koito/internal/live"
 	"github.com/gabehf/koito/internal/logger"
 	"github.com/gabehf/koito/internal/msid"
 	"github.com/gabehf/koito/internal/utils"
@@ -146,6 +147,7 @@ func LbzRecordingFeedbackHandler(store db.DB) http.HandlerFunc {
 			utils.WriteError(w, "failed to save feedback", http.StatusInternalServerError)
 			return
 		}
+		live.PublishLike(u.ID, trackID, req.Score == 1)
 
 		utils.WriteJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 	}

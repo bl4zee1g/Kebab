@@ -1,5 +1,4 @@
 import Rewind from "~/components/rewind/Rewind";
-import UnidentifiedTracks from "~/components/UnidentifiedTracks";
 import { type RewindStats } from "api/api";
 import { useState } from "react";
 import type { LoaderFunctionArgs } from "react-router";
@@ -57,7 +56,7 @@ export default function RewindPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const { stats } = useLoaderData<{ stats: RewindStats }>();
-  const { firstActivity, user } = useAppContext();
+  const { firstActivity } = useAppContext();
 
   const { year: loadedYear, month: loadedMonth } = parseParams(
     new URLSearchParams(location.search),
@@ -69,7 +68,6 @@ export default function RewindPage() {
     !loadedMonth || loadedMonth === 0,
   );
   const [showTime, setShowTime] = useState(false);
-  const [showUnidentified, setShowUnidentified] = useState(false);
 
   const updateParams = (updates: Record<string, string | null>) => {
     const nextParams = new URLSearchParams(location.search);
@@ -103,9 +101,7 @@ export default function RewindPage() {
     );
   }
 
-  const pgTitle = showUnidentified
-    ? "Unidentified tracks - Kebab"
-    : `${stats.title} - Kebab`;
+  const pgTitle = `${stats.title} - Kebab`;
 
   return (
     <div className="w-full min-h-screen">
@@ -113,7 +109,6 @@ export default function RewindPage() {
       <meta property="og:title" content={pgTitle} />
       <meta name="description" content={pgTitle} />
       <div className="flex flex-col lg:flex-row items-center lg:items-start lg:mt-15 mt-5 gap-10 w-19/20 mx-auto px-5 md:px-10">
-        {!showUnidentified && (
         <div className="flex flex-col items-start gap-4">
           <div className="flex flex-col items-center gap-4 mt-4 sm:mt-14 w-[250px] mx-auto">
             {!showYearly && (
@@ -199,44 +194,24 @@ export default function RewindPage() {
             </div>
           </div>
         </div>
-        )}
         <div className="flex flex-col items-center gap-4">
           <div className="flex justify-around w-full sm:w-2/3 mb-4 gap-2">
             <button
               className="period-selector"
-              onClick={() => {
-                setShowUnidentified(false);
-                setShowYearly(false);
-              }}
-              disabled={!showUnidentified && !showYearly}
+              onClick={() => setShowYearly(false)}
+              disabled={!showYearly}
             >
               MONTHLY
             </button>
             <button
               className="period-selector"
-              onClick={() => {
-                setShowUnidentified(false);
-                setShowYearly(true);
-              }}
-              disabled={!showUnidentified && showYearly}
+              onClick={() => setShowYearly(true)}
+              disabled={showYearly}
             >
               YEARLY
             </button>
-            {user && (
-              <button
-                className="period-selector"
-                onClick={() => setShowUnidentified(true)}
-                disabled={showUnidentified}
-              >
-                UNIDENTIFIED
-              </button>
-            )}
           </div>
-          {showUnidentified ? (
-            <UnidentifiedTracks />
-          ) : (
-            stats && <Rewind stats={stats} includeTime={showTime} />
-          )}
+          {stats && <Rewind stats={stats} includeTime={showTime} />}
         </div>
       </div>
     </div>

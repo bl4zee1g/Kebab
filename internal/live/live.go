@@ -137,6 +137,16 @@ func PublishListen(userID, trackID int32, listened time.Time) {
 	})
 }
 
+// PublishLike emits a like/unlike change so clients can refresh liked tracks and currently playing state.
+func PublishLike(userID, trackID int32, liked bool) {
+	global.broadcast("PRESENCE_UPDATE", map[string]any{
+		"type":     "like",
+		"user_id":  userID,
+		"track_id": trackID,
+		"liked":    liked,
+	})
+}
+
 // ScheduleNowPlayingStop emits now_playing_stopped when the track's duration
 // expires unless a newer playing_now replaced it first.
 func ScheduleNowPlayingStop(userID, trackID int32, started time.Time, durationSeconds int32) {

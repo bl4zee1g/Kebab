@@ -17,6 +17,7 @@ import Sidebar from "./components/sidebar/Sidebar";
 import Footer from "./components/Footer";
 import { AppProvider } from "./providers/AppProvider";
 import { LikedTracksProvider } from "./providers/LikedTracksProvider";
+import { LiveUpdates } from "./providers/LiveUpdates";
 import { initTimezoneCookie } from "./tz";
 
 initTimezoneCookie();
@@ -91,6 +92,7 @@ export default function App() {
         <LikedTracksProvider>
           <ThemeProvider>
             <QueryClientProvider client={queryClient}>
+              <LiveUpdates />
               <div className="flex-col flex sm:flex-row">
                 <Sidebar />
                 <div className="flex flex-col items-center mx-auto w-full ml-0 sm:ml-[58px]">
