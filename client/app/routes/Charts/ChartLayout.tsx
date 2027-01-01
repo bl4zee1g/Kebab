@@ -194,7 +194,7 @@ export default function ChartLayout<T>({
           break;
         case "ytd":
           to = new Date(now);
-          from = new Date(currentYear, 0, 1);
+          from = new Date(currentYear - 1, currentMonth, currentDate);
           break;
         case "all_time":
           return "All Time";
