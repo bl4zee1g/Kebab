@@ -28,6 +28,7 @@ type ArtistStore interface {
 	CountArtists(ctx context.Context, timeframe Timeframe) (int64, error)
 	CountNewArtists(ctx context.Context, timeframe Timeframe) (int64, error)
 	ArtistsWithoutImages(ctx context.Context, from int32) ([]*models.Artist, error)
+	GetMissingMetadataArtists(ctx context.Context, category MissingMetadataCategory, limit, offset int) ([]*models.Artist, int64, error)
 }
 
 type AlbumStore interface {
@@ -47,13 +48,14 @@ type AlbumStore interface {
 	CountAlbums(ctx context.Context, timeframe Timeframe) (int64, error)
 	CountNewAlbums(ctx context.Context, timeframe Timeframe) (int64, error)
 	AlbumsWithoutImages(ctx context.Context, from int32) ([]*models.Album, error)
+	GetMissingMetadataReleases(ctx context.Context, category MissingMetadataCategory, limit, offset int) ([]*models.Album, int64, error)
 }
 
 type TrackStore interface {
 	GetTrack(ctx context.Context, opts GetTrackOpts) (*models.Track, error)
 	GetTracksWithNoDurationButHaveMbzID(ctx context.Context, from int32) ([]*models.Track, error)
 	GetTopTracksPaginated(ctx context.Context, opts GetItemsOpts) (*PaginatedResponse[RankedItem[*models.Track]], error)
-	GetUnidentifiedTracks(ctx context.Context, limit, offset int) ([]*models.Track, int64, error)
+	GetMissingMetadataTracks(ctx context.Context, category MissingMetadataCategory, limit, offset int) ([]*models.Track, int64, error)
 	GetAllTrackAliases(ctx context.Context, id int32) ([]models.Alias, error)
 	SaveTrack(ctx context.Context, opts SaveTrackOpts) (*models.Track, error)
 	SaveTrackAliases(ctx context.Context, id int32, aliases []string, source string) error

@@ -305,13 +305,14 @@ function setTrackLiked(id: number, liked: boolean): Promise<Response> {
   });
 }
 
-function getUnidentifiedTracks(
+function getMissingMetadata<T>(
+  category: string,
   limit = 50,
   page = 1,
-): Promise<PaginatedResponse<Track>> {
+): Promise<PaginatedResponse<T>> {
   return fetch(
-    `/apis/web/v1/unidentified/tracks?limit=${limit}&page=${page}`,
-  ).then((r) => handleJson<PaginatedResponse<Track>>(r));
+    `/apis/web/v1/missing-metadata?category=${encodeURIComponent(category)}&limit=${limit}&page=${page}`,
+  ).then((r) => handleJson<PaginatedResponse<T>>(r));
 }
 
 export {
@@ -343,7 +344,7 @@ export {
   getRewindStats,
   getLikedTracks,
   setTrackLiked,
-  getUnidentifiedTracks,
+  getMissingMetadata,
 };
 type ImageList = {
   xs: string;
@@ -379,7 +380,7 @@ type Artist = {
   image: ImageList;
   aliases: string[];
   listen_count: number;
-  musicbrainz_id: string;
+  musicbrainz_id: string | null;
   time_listened: number;
   first_listen: number;
   is_primary: boolean;
@@ -392,7 +393,7 @@ type Album = {
   listen_count: number;
   is_various_artists: boolean;
   artists: SimpleArtists[];
-  musicbrainz_id: string;
+  musicbrainz_id: string | null;
   time_listened: number;
   first_listen: number;
   all_time_rank: number;

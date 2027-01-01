@@ -48,8 +48,8 @@ export default function Sidebar() {
         {user && (
           <SidebarItem
             space={10}
-            to="/unidentified"
-            name="Unidentified"
+            to="/missing-metadata"
+            name="Missing metadata"
             onClick={() => {}}
             modal={<></>}
           >
