@@ -128,7 +128,7 @@ function MusicBrainzCell({
   };
 
   return (
-    <div className="flex flex-col gap-2 min-w-[230px]">
+    <div className="flex flex-col gap-2 min-w-0 md:min-w-[230px]">
       <div className="flex items-center gap-2">
         <input
           type="text"
@@ -247,7 +247,7 @@ function ImageCell({
   };
 
   return (
-    <div className="flex flex-col gap-2 min-w-[250px]">
+    <div className="flex flex-col gap-2 min-w-0 md:min-w-[250px]">
       <div className="flex items-center gap-2">
         <input
           type="text"
@@ -293,8 +293,8 @@ function TrackRow({
 }) {
   const artists = track.artists.map((artist) => artist.name).join(", ");
   return (
-    <tr className="border-b border-(--color-bg-tertiary) last:border-b-0">
-      <td className="py-3 pr-3 align-top">
+    <tr className="block border-b border-(--color-bg-tertiary) py-3 last:border-b-0 md:table-row md:py-0">
+      <td className="block align-top md:table-cell md:py-3 md:pr-3">
         <div className="flex items-center gap-3">
           <CoverThumb
             src={track.image.small}
@@ -328,10 +328,10 @@ function TrackRow({
           </div>
         </div>
       </td>
-      <td className="py-3 pr-3 align-top text-end whitespace-nowrap color-fg-secondary">
+      <td className="mt-2 block align-top text-sm color-fg-secondary md:mt-0 md:table-cell md:py-3 md:pr-3 md:text-end md:whitespace-nowrap">
         {track.listen_count} plays
       </td>
-      <td className="py-3 align-top">
+      <td className="mt-3 block align-top md:mt-0 md:table-cell md:py-3">
         <MusicBrainzCell
           type="track"
           id={track.id}
@@ -357,8 +357,8 @@ function ReleaseRow({
 }) {
   const artists = album.artists.map((artist) => artist.name).join(", ");
   return (
-    <tr className="border-b border-(--color-bg-tertiary) last:border-b-0">
-      <td className="py-3 pr-3 align-top">
+    <tr className="block border-b border-(--color-bg-tertiary) py-3 last:border-b-0 md:table-row md:py-0">
+      <td className="block align-top md:table-cell md:py-3 md:pr-3">
         <div className="flex items-center gap-3">
           <CoverThumb
             src={album.image.small}
@@ -394,10 +394,10 @@ function ReleaseRow({
           </div>
         </div>
       </td>
-      <td className="py-3 pr-3 align-top text-end whitespace-nowrap color-fg-secondary">
+      <td className="mt-2 block align-top text-sm color-fg-secondary md:mt-0 md:table-cell md:py-3 md:pr-3 md:text-end md:whitespace-nowrap">
         {album.listen_count} plays
       </td>
-      <td className="py-3 align-top">
+      <td className="mt-3 block align-top md:mt-0 md:table-cell md:py-3">
         {needMbid ? (
           <MusicBrainzCell
             type="album"
@@ -426,8 +426,8 @@ function ArtistRow({
   onSaved: (id: number) => void;
 }) {
   return (
-    <tr className="border-b border-(--color-bg-tertiary) last:border-b-0">
-      <td className="py-3 pr-3 align-top">
+    <tr className="block border-b border-(--color-bg-tertiary) py-3 last:border-b-0 md:table-row md:py-0">
+      <td className="block align-top md:table-cell md:py-3 md:pr-3">
         <div className="flex items-center gap-3">
           <CoverThumb
             src={artist.image.small}
@@ -456,10 +456,10 @@ function ArtistRow({
           </div>
         </div>
       </td>
-      <td className="py-3 pr-3 align-top text-end whitespace-nowrap color-fg-secondary">
+      <td className="mt-2 block align-top text-sm color-fg-secondary md:mt-0 md:table-cell md:py-3 md:pr-3 md:text-end md:whitespace-nowrap">
         {artist.listen_count} plays
       </td>
-      <td className="py-3 align-top">
+      <td className="mt-3 block align-top md:mt-0 md:table-cell md:py-3">
         {needMbid ? (
           <MusicBrainzCell
             type="artist"
@@ -523,7 +523,7 @@ export default function MissingMetadata() {
   const needMbid = category.endsWith("-missing-mbid");
 
   return (
-    <div className="card p-5 sm:p-8 w-full min-w-[350px] max-w-[1100px]">
+    <div className="card p-4 sm:p-8 w-full min-w-0 max-w-[1100px]">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
         <div>
           <h5 className="text-2xl font-semibold">Missing metadata</h5>
@@ -563,8 +563,8 @@ export default function MissingMetadata() {
         </p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-sm sm:text-[15px]">
-            <thead>
+          <table className="block w-full border-collapse text-sm sm:text-[15px] md:table">
+            <thead className="hidden md:table-header-group">
               <tr className="text-left color-fg-secondary border-b border-(--color-bg-tertiary)">
                 <th className="font-normal pb-2 pr-3">
                   {isTrack ? "Track" : isRelease ? "Release" : "Artist"}
@@ -583,7 +583,7 @@ export default function MissingMetadata() {
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="block md:table-row-group">
               {items.map((item) =>
                 isTrack ? (
                   <TrackRow
